@@ -1,0 +1,64 @@
+{
+  "measured_at_utc": "2026-12-05T15:22:11.706598+00:00",
+  "shape": [
+    128,
+    128,
+    3
+  ],
+  "dtype": "uint8",
+  "seed": 42,
+  "repetitions": 5,
+  "statistic": "median",
+  "unit": "ms",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "results": [
+    {
+      "kernel": 3,
+      "method": "box_blur_reference",
+      "median_ms": 42.848699999922246
+    },
+    {
+      "kernel": 3,
+      "method": "box_blur",
+      "median_ms": 0.44913800002177595
+    },
+    {
+      "kernel": 3,
+      "method": "box_blur_fast",
+      "median_ms": 0.8862070000077438
+    },
+    {
+      "kernel": 7,
+      "method": "box_blur_reference",
+      "median_ms": 54.679715000020224
+    },
+    {
+      "kernel": 7,
+      "method": "box_blur",
+      "median_ms": 1.174201000026187
+    },
+    {
+      "kernel": 7,
+      "method": "box_blur_fast",
+      "median_ms": 0.9338190000107716
+    },
+    {
+      "kernel": 15,
+      "method": "box_blur_reference",
+      "median_ms": 104.55462300001273
+    },
+    {
+      "kernel": 15,
+      "method": "box_blur",
+      "median_ms": 3.9826870000752024
+    },
+    {
+      "kernel": 15,
+      "method": "box_blur_fast",
+      "median_ms": 0.9993169999233942
+    }
+  ]
+}

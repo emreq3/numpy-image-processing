@@ -1,0 +1,22 @@
+CURRENT measurements (historical results are in benchmark_historical.txt)
+measured_at_utc: 2026-12-05T15:22:11.706598+00:00
+shape: [128, 128, 3]
+dtype: uint8
+seed: 42
+repetitions: 5
+statistic: median
+unit: ms
+python: 3.12.14
+numpy: 2.3.5
+platform: Linux-6.18.64-x86_64-with-glibc2.41
+cpu: AMD EPYC 9V74 80-Core Processor
+Numerical equivalence checked before timing each method.
+ 3 box_blur_reference      42.849 ms
+ 3 box_blur                 0.449 ms
+ 3 box_blur_fast            0.886 ms
+ 7 box_blur_reference      54.680 ms
+ 7 box_blur                 1.174 ms
+ 7 box_blur_fast            0.934 ms
+15 box_blur_reference     104.555 ms
+15 box_blur                 3.983 ms
+15 box_blur_fast            0.999 ms

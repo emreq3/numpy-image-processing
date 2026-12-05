@@ -1,0 +1,10 @@
+128 x 128 x 3 uint8, 5 tekrar, medyan milisaniye
+ 3 box_blur_reference      52.954 ms
+ 3 box_blur                 0.239 ms
+ 3 box_blur_fast            0.664 ms
+ 7 box_blur_reference      59.819 ms
+ 7 box_blur                 0.985 ms
+ 7 box_blur_fast            0.779 ms
+15 box_blur_reference     107.410 ms
+15 box_blur                 3.862 ms
+15 box_blur_fast            0.772 ms

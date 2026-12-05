@@ -1,0 +1,32 @@
+test_constant_image (test_box_blur.TestBoxBlur.test_constant_image) ... ok
+test_hand_calculation (test_box_blur.TestBoxBlur.test_hand_calculation) ... ok
+test_identity (test_box_blur.TestBoxBlur.test_identity) ... ok
+test_invalid_image (test_box_blur.TestBoxBlur.test_invalid_image) ... ok
+test_invalid_kernel (test_box_blur.TestBoxBlur.test_invalid_kernel) ... ok
+test_methods_agree (test_box_blur.TestBoxBlur.test_methods_agree) ... ok
+test_rgb_channels_independent (test_box_blur.TestBoxBlur.test_rgb_channels_independent) ... ok
+test_edge_replication_changes_boundary (test_box_blur.TestBoxBlurAdditional.test_edge_replication_changes_boundary) ... ok
+test_large_kernels_and_numpy_integer (test_box_blur.TestBoxBlurAdditional.test_large_kernels_and_numpy_integer) ... ok
+test_more_invalid_inputs (test_box_blur.TestBoxBlurAdditional.test_more_invalid_inputs) ... ok
+test_no_intermediate_rounding (test_box_blur.TestBoxBlurAdditional.test_no_intermediate_rounding) ... ok
+test_range_immutability_and_noncontiguous_input (test_box_blur.TestBoxBlurAdditional.test_range_immutability_and_noncontiguous_input) ... ok
+test_single_pixel_large_kernel (test_box_blur.TestBoxBlurAdditional.test_single_pixel_large_kernel) ... ok
+test_clipping_and_overflow (test_brightness.TestBrightness.test_clipping_and_overflow) ... ok
+test_extreme_values (test_brightness.TestBrightness.test_extreme_values) ... ok
+test_grayscale (test_brightness.TestBrightness.test_grayscale) ... ok
+test_identity (test_brightness.TestBrightness.test_identity) ... ok
+test_invalid_adjustment (test_brightness.TestBrightness.test_invalid_adjustment) ... ok
+test_invalid_input (test_brightness.TestBrightness.test_invalid_input) ... ok
+test_shape_dtype_immutability (test_brightness.TestBrightness.test_shape_dtype_immutability) ... ok
+test_underflow (test_brightness.TestBrightness.test_underflow) ... ok
+test_black_white_intermediate (test_negative.TestNegative.test_black_white_intermediate) ... ok
+test_channels_independent (test_negative.TestNegative.test_channels_independent) ... ok
+test_double_negative (test_negative.TestNegative.test_double_negative) ... ok
+test_invalid_input (test_negative.TestNegative.test_invalid_input) ... ok
+test_original_alias (test_negative.TestNegative.test_original_alias) ... ok
+test_shape_dtype_immutability (test_negative.TestNegative.test_shape_dtype_immutability) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.085s
+
+OK
