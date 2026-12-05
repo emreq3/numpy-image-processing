@@ -4,7 +4,7 @@ Bu doküman yalnızca eşit ağırlıklı Box Blur filtresini ele alır. Tüm in
 
 ## 1. Piksel ve görüntü matrisi
 
-Gri görüntü $A\in\{0,\ldots,255\}^{H\times W}$; RGB görüntü $I\in\{0,\ldots,255\}^{H\times W\times3}$ biçimindedir. Bir RGB pikseli $I_{x,y}=[R_{x,y},G_{x,y},B_{x,y}]$ olarak temsil edilir. 
+Gri görüntü $A\in\{0,\ldots,255\}^{H\times W}$; RGB görüntü $I\in\{0,\ldots,255\}^{H\times W\times3}$ biçimindedir. Bir RGB pikseli $I_{x,y}=[R_{x,y},G_{x,y},B_{x,y}]$ olarak temsil edilir.
 
 Örnek gri matris:
 

@@ -22,4 +22,3 @@ def adjust_brightness(img: np.ndarray, value: int) -> np.ndarray:
 
     # Kaydedilebilir görüntü formatı için tekrar uint8'e döndür
     return clipped.astype(np.uint8)
-
