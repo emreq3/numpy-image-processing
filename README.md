@@ -102,8 +102,8 @@ main.py                         Shared CLI, paths anchored to this file
 requirements.txt                NumPy and Pillow only
 common/io_utils.py              Image I/O; original Turkish aliases preserved
 image_processing/               Importable implementations and shared generators
-01_brightness/                  demo.py, results/, presentation/.gitkeep
-02_negative/                    demo.py, results/, presentation/.gitkeep
+01_brightness/                  demo.py, results/, team presentation
+02_negative/                    demo.py, results/, team presentation
 03_box_blur/                    demo.py, benchmark.py, MATHEMATICS.md
   results/                      Five PNGs, comparisons, measurements, test report
   presentation/                 Audited editable PowerPoint and matching PDF
@@ -114,8 +114,8 @@ docs/                           Inventory, provenance, audit and original slides
 
 Implementations live in a valid Python package; numbered directories separate
 results and task entry points without fragile numeric-package imports or `sys.path`
-mutation. The first two presentation directories contain only zero-byte `.gitkeep`
-files; no presentation content is supplied for those tasks.
+mutation. The individual team presentations are retained in their three section directories.
+The combined presentation is available under `presentation/`.
 
 ## Installation
 
@@ -196,6 +196,20 @@ Python 3.12.14, NumPy 2.3.5, AMD EPYC 9V74, Linux x86_64,
 [Historical measurements](03_box_blur/results/benchmark_historical.txt).
 Timing depends on hardware, versions and system load.
 
+## Combined project presentation
+
+The Turkish **60-slide general presentation** combines the three team decks, adds
+a shared title with Emre Yücel, İrem Begüm Danacı and Nehir Özdemir, and presents
+pixel/RGB basics once before the three operations. Repeated Box Blur color-introduction
+slides are omitted. Code blocks are editable, use a monospace font and fixed line
+spacing, and were checked in the exported PDF.
+
+- [General presentation — editable PowerPoint](presentation/NumPy_Goruntu_Isleme_Genel_Sunum.pptx)
+- [General presentation — PDF](presentation/NumPy_Goruntu_Isleme_Genel_Sunum.pdf)
+- [Merge notes and reproduction](presentation/README.md)
+- [Brightness team presentation](01_brightness/presentation/Pikselden_Parlakliga_Brightness.pptx)
+- [Negative team presentation](02_negative/presentation/Goruntu_Isleme_Negatif_Filtre_Sunumu.pptx)
+
 ## Box Blur presentation
 
 The Turkish presentation retains all 37 original slides, correct mathematical
@@ -208,7 +222,8 @@ separability, prefix sums, complexity, current benchmarks and validation.
 - [Original PowerPoint](docs/original_box_blur/Pikselden_Evrisime_Box_Blur.pptx)
 - [Original PDF](docs/original_box_blur/Pikselden_Evrisime_Box_Blur.pdf)
 
-No presentation was created for Brightness, Darkness or Negative.
+Brightness and Negative presentations were subsequently supplied by the team. Their
+original files are preserved; all three sections are integrated into the general deck.
 
 ## Provenance and rights
 
