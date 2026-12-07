@@ -198,11 +198,12 @@ Timing depends on hardware, versions and system load.
 
 ## Combined project presentation
 
-The Turkish **60-slide general presentation** combines the three team decks, adds
+The Turkish **55-slide general presentation** combines the three team decks, adds
 a shared title with Emre Yücel, İrem Begüm Danacı and Nehir Özdemir, and presents
 pixel/RGB basics once before the three operations. Repeated Box Blur color-introduction
-slides are omitted. Code blocks are editable, use a monospace font and fixed line
-spacing, and were checked in the exported PDF.
+slides are omitted. Box Blur code is explained in two step-by-step slides. Separability, complexity,
+benchmark and numerical-validation slides are omitted from the general deck.
+Code remains editable, uses fixed monospace spacing and was checked in the PDF.
 
 - [General presentation — editable PowerPoint](presentation/NumPy_Goruntu_Isleme_Genel_Sunum.pptx)
 - [General presentation — PDF](presentation/NumPy_Goruntu_Isleme_Genel_Sunum.pdf)

@@ -1,5 +1,5 @@
 {
-  "slide_count": 60,
+  "slide_count": 55,
   "sources": {
     "brightness": {
       "path": "01_brightness/presentation/Pikselden_Parlakliga_Brightness.pptx",
@@ -28,7 +28,12 @@
       3,
       25,
       27,
-      28
+      28,
+      34,
+      35,
+      36,
+      41,
+      42
     ]
   },
   "slides": [
@@ -329,65 +334,35 @@
     {
       "slide": 50,
       "source": "box_blur",
-      "source_slide": 34,
+      "source_slide": 37,
       "treatment": "preserved"
     },
     {
       "slide": 51,
       "source": "box_blur",
-      "source_slide": 35,
-      "treatment": "reformatted for the combined deck"
-    },
-    {
-      "slide": 52,
-      "source": "box_blur",
-      "source_slide": 36,
-      "treatment": "preserved"
-    },
-    {
-      "slide": 53,
-      "source": "box_blur",
-      "source_slide": 37,
-      "treatment": "preserved"
-    },
-    {
-      "slide": 54,
-      "source": "box_blur",
       "source_slide": 38,
       "treatment": "preserved"
     },
     {
-      "slide": 55,
+      "slide": 52,
       "source": "box_blur",
       "source_slide": 39,
       "treatment": "preserved"
     },
     {
-      "slide": 56,
+      "slide": 53,
       "source": "box_blur",
       "source_slide": 40,
       "treatment": "preserved"
     },
     {
-      "slide": 57,
-      "source": "box_blur",
-      "source_slide": 41,
-      "treatment": "preserved"
-    },
-    {
-      "slide": 58,
-      "source": "box_blur",
-      "source_slide": 42,
-      "treatment": "preserved"
-    },
-    {
-      "slide": 59,
+      "slide": 54,
       "source": "box_blur",
       "source_slide": 43,
       "treatment": "preserved"
     },
     {
-      "slide": 60,
+      "slide": 55,
       "source": "new",
       "source_slide": null,
       "treatment": "reformatted for the combined deck"
@@ -425,24 +400,14 @@
       "font_pt": 21
     },
     {
-      "slide": 47,
-      "text": "np.pad(img, ((1,1),(1,1),(0,0)), mode=\"edge\")",
-      "font_pt": 18
-    },
-    {
       "slide": 48,
-      "text": "def box_blur_reference(img, k=3):\n    P = _prepare(img, k)\n    k = int(k)\n    H, W = img.shape[:2]\n    out = np.empty_like(img)\n    for x in range(H):\n        for y in range(W):\n            window = P[x:x+k, y:y+k]\n            total = window.sum(axis=(0, 1),\n                               dtype=np.int64)\n            out[x, y] = total // (k*k)\n    return out",
-      "font_pt": 18
+      "text": "k = 3\np = k // 2\nH, W = img.shape[:2]\nP = np.pad(img, ((p,p), (p,p), (0,0)),\n           mode=\"edge\")\ntotal = np.zeros(img.shape, dtype=np.int64)",
+      "font_pt": 20
     },
     {
       "slide": 49,
-      "text": "def box_blur(img, k=3):\n    P = _prepare(img, k)\n    k = int(k)\n    H, W = img.shape[:2]\n    total = np.zeros(img.shape, dtype=np.int64)\n    for i in range(k):\n        for j in range(k):\n            total += P[i:i+H, j:j+W]\n    return (total // (k*k)).astype(np.uint8)",
-      "font_pt": 20
-    },
-    {
-      "slide": 51,
-      "text": "def box_blur_fast(img, k=3):\n    P = _prepare(img, k)\n    k = int(k)\n    rows = _window_sum(P, k, axis=1)\n    total = _window_sum(rows, k, axis=0)\n    return (total // (k*k)).astype(np.uint8)",
-      "font_pt": 20
+      "text": "for i in range(k):\n    for j in range(k):\n        total += P[i:i+H, j:j+W]\n\nresult = (total // (k*k)).astype(np.uint8)",
+      "font_pt": 21
     }
   ]
 }

@@ -188,7 +188,7 @@ slide = new("Bir görüntü, üç matematiksel işlem", "Tüm sonuçlar aynı or
 for i, (title, formula, detail) in enumerate([
     ("01  Parlaklık / karartma", "clip(I + Δ, 0, 255)", "Sabit değer ekleme, taşma ve kırpma"),
     ("02  Negatif dönüşüm", "255 − I", "Kanal bazında tersleme ve görüntü formatları"),
-    ("03  Box Blur", "⌊komşuluk toplamı / k²⌋", "Kernel, sınır koşulları ve üç NumPy algoritması"),
+    ("03  Box Blur", "⌊komşuluk toplamı / k²⌋", "Kernel, sınır koşulları ve NumPy uygulaması"),
 ]):
     y=2.5+i*1.24
     rect(slide, .7, y, 11.9, 1.04, "pale")
@@ -260,63 +260,55 @@ picture(slide,ROOT/'images/cat_original.jpg',2.05,2.45,h=3.6)
 picture(slide,ROOT/'02_negative/results/negative.png',8.1,2.45,h=3.6)
 text(slide,"ORİJİNAL",2,6.2,3.2,.4,19,"teal",True)
 text(slide,"255 − I",8.1,6.2,3.2,.4,19,"teal",True)
-divider("03", "Box Blur: pikselden evrişime", "Eşit ağırlıklı komşuluk ortalaması; matematikten üç NumPy uygulamasına.")
+divider("03", "Box Blur: pikselden evrişime", "Eşit ağırlıklı komşuluk ortalaması; matematikten NumPy ile uygulamaya.")
 # Remove repeated pixel/color definitions and shared image-dimension introduction.
-EXCLUDED_BOX = {1, 2, 3, 25, 27, 28}
+EXCLUDED_BOX = {1, 2, 3, 25, 27, 28, 34, 35, 36, 41, 42}
 for number in range(4,44):
     if number in EXCLUDED_BOX:
         continue
-    if number in (32,33,35):
-        title={32:"Referans: her pikselin komşuluğunu topla",33:"Slicing: k² kaydırılmış dilimi biriktir",35:"Önek toplam: önce yatay, sonra dikey"}[number]
-        slide=new(title,"Aynı edge padding, int64 toplam ve sonda tek tam sayı bölmesi.","03 / BOX BLUR — NUMPY", "box_blur",number)
-        if number==32:
-            snippet=('def box_blur_reference(img, k=3):\n'
-                     '    P = _prepare(img, k)\n'
-                     '    k = int(k)\n'
-                     '    H, W = img.shape[:2]\n'
-                     '    out = np.empty_like(img)\n'
-                     '    for x in range(H):\n'
-                     '        for y in range(W):\n'
-                     '            window = P[x:x+k, y:y+k]\n'
-                     '            total = window.sum(axis=(0, 1),\n'
-                     '                               dtype=np.int64)\n'
-                     '            out[x, y] = total // (k*k)\n'
-                     '    return out')
-        elif number==33:
-            snippet=('def box_blur(img, k=3):\n'
-                     '    P = _prepare(img, k)\n'
-                     '    k = int(k)\n'
-                     '    H, W = img.shape[:2]\n'
-                     '    total = np.zeros(img.shape, dtype=np.int64)\n'
-                     '    for i in range(k):\n'
-                     '        for j in range(k):\n'
-                     '            total += P[i:i+H, j:j+W]\n'
-                     '    return (total // (k*k)).astype(np.uint8)')
+    if number in (32, 33):
+        if number == 32:
+            slide = new("Box Blur kodu — 1/2: görüntüyü hazırla",
+                        "Örnek: 3 × 3 kernel. Girdi img, ortak RGB görüntü dizisidir.",
+                        "03 / BOX BLUR — NUMPY", "box_blur", number)
+            snippet = ('k = 3\n'
+                       'p = k // 2\n'
+                       'H, W = img.shape[:2]\n'
+                       'P = np.pad(img, ((p,p), (p,p), (0,0)),\n'
+                       '           mode="edge")\n'
+                       'total = np.zeros(img.shape, dtype=np.int64)')
+            code(slide, snippet, .7, 2.25, 11.85, 2.9, 20)
+            for x, title, body in [
+                (.85, "1. Pencereyi seç", "k=3 → 9 komşuluk değeri"),
+                (4.9, "2. Kenarları tamamla", "p=1; renk ekseni değişmez"),
+                (9.0, "3. Toplamı hazırla", "int64 ile taşmayı önle"),
+            ]:
+                text(slide, title, x, 5.55, 3.6, .4, 19, "teal", True)
+                text(slide, body, x, 6.1, 3.6, .65, 17)
         else:
-            snippet=('def box_blur_fast(img, k=3):\n'
-                     '    P = _prepare(img, k)\n'
-                     '    k = int(k)\n'
-                     '    rows = _window_sum(P, k, axis=1)\n'
-                     '    total = _window_sum(rows, k, axis=0)\n'
-                     '    return (total // (k*k)).astype(np.uint8)')
+            slide = new("Box Blur kodu — 2/2: topla ve ortalamayı al",
+                        "Hazırlanan P dizisinden k² kaydırılmış görüntü dilimi alınır.",
+                        "03 / BOX BLUR — NUMPY", "box_blur", number)
+            snippet = ('for i in range(k):\n'
+                       '    for j in range(k):\n'
+                       '        total += P[i:i+H, j:j+W]\n'
+                       '\n'
+                       'result = (total // (k*k)).astype(np.uint8)')
+            code(slide, snippet, .7, 2.25, 11.85, 2.65, 21)
+            text(slide, "i ve j: pencerenin satır ve sütun kayması.", .85, 5.2, 11.5, .4, 21)
+            text(slide, "Her dilim aynı konumdaki komşuları bütün görüntü için toplar.",
+                 .85, 5.75, 11.5, .45, 20)
+            text(slide, "k=3 → 9 dilim → toplam // 9. Örnek: 450 // 9 = 50.",
+                 .85, 6.35, 11.5, .4, 20, "teal", True)
         ast.parse(snippet)
-        if number == 35:
-            code(slide,snippet,.7,2.2,11.85,2.8,20)
-            text(slide,"S(0)=0; S(t)=a[0]+…+a[t−1]",.85,5.25,11.6,.4,21,"teal",True)
-            text(slide,"[10,20,30,40] → [0,10,30,60,100]",.85,5.85,11.6,.4,21)
-            text(slide,"k=3 pencere toplamları: 60−0=60 ve 100−10=90",.85,6.35,11.6,.4,20)
-        else:
-            code(slide,snippet,.7,2.2,11.85,4.35,18 if number==32 else 20)
-        takeaway={32:"Uzamsal eksenler toplanır; renk kanalı ekseni korunur.",33:"Piksel döngüsü yoktur; i ve j için k² ofset döngüsü kalır.",35:"S(t)=Σ a[0:t]; k genişlikli pencere = S(t+k)−S(t)."}[number]
-        if number != 35:
-            text(slide,takeaway,.8,6.65,11.8,.3,15,"teal",True)
     else:
         slide=clone(box,number,"03 / BOX BLUR")
         if number==31:
             for shape in list(slide.shapes):
                 if shape.has_text_frame and 'np.pad(' in shape.text:
                     remove(slide,shape)
-            code(slide,'np.pad(img, ((1,1),(1,1),(0,0)), mode="edge")',.95,5.2,11.4,.8,18)
+            text(slide, "k=3 → p=1; yalnızca satır ve sütun kenarları genişletilir.",
+                 .95, 5.45, 11.4, .5, 20, "teal", True)
 slide = new("Üç işlem, ortak bir NumPy temeli", "Piksel tanımından güvenli aritmetiğe ve yerel ortalamaya.", "GENEL SONUÇ")
 for i,(title,body) in enumerate([
     ("Parlaklık / karartma", "Sabit ekle → işaretli ara tür → clip"),

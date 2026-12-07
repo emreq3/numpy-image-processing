@@ -4,7 +4,7 @@
 [Matching PDF](NumPy_Goruntu_Isleme_Genel_Sunum.pdf)
 
 Prepared from the three team presentations on 7 December 2026, at the team's
-request. The deck is Turkish, 16:9, and contains **60 slides**. The shared title
+request. The deck is Turkish, 16:9, and contains **55 slides**. The shared title
 credits **Emre Yücel, İrem Begüm Danacı and Nehir Özdemir**. The individual source
 PowerPoint/PDF files remain unchanged.
 
@@ -16,8 +16,8 @@ PowerPoint/PDF files remain unchanged.
 | 3–5 | Pixel/RGB basics and common image array, explained once |
 | 6–14 | Brightness and darkness: arithmetic, overflow, clipping, code, results |
 | 15–21 | Negative: modular I/O, formats, arithmetic, tests, demo, result |
-| 22–59 | Box Blur: matrices, kernels, padding, RGB filtering, three algorithms, experiments |
-| 60 | Joint conclusion and team credits |
+| 22–54 | Box Blur: matrices, kernels, padding, RGB filtering, two code slides, experiments |
+| 55 | Joint conclusion and team credits |
 
 ## Editing decisions
 
@@ -27,12 +27,18 @@ PowerPoint/PDF files remain unchanged.
   Kept the RGB filtering formula and actual neighborhood calculation; they explain
   how the filter operates on color channels rather than define color again.
 - Removed the repeated RGB introduction from Negative source slide 3.
-- Preserved the original Box Blur matrix examples, images, five kernel experiments,
-  complexity and dated benchmark values.
-- Rebuilt the Box Blur code slides (source 31, 32, 33, 35; merged 47, 48, 49, 51)
-  with editable **DejaVu Sans Mono**, explicit indentation, fixed line spacing,
-  disabled word wrapping and measured horizontal/vertical fit. The reference,
-  slicing and fast functions have complete, correctly indented function bodies.
+- Preserved the original Box Blur matrix examples, images and five kernel experiments.
+- At the team's request, omitted source slides **34, 35, 36, 41, 42**: kernel
+  separability, prefix-sum implementation, time/auxiliary-memory complexity,
+  measured runtimes and numerical-validation results. Their standalone source
+  presentation and repository implementations remain unchanged.
+- Simplified Box Blur code to **two slides (48–49)**: prepare the RGB image with
+  edge padding and an int64 accumulator, then sum shifted slices and divide once
+  by k². A fixed k=3 example matches the repository's slicing implementation.
+  The padding-formula slide 47 contains no additional code block.
+- Used editable **DejaVu Sans Mono**, explicit indentation, fixed line spacing,
+  disabled word wrapping and measured horizontal/vertical fit. The two code slides
+  use short Turkish explanations and the worked 450 // 9 = 50 example.
 - Reflowed Negative's code examples and aligned module paths/demo commands with
   the current repository. The two-module explanation is not a claim of a two-person team.
 - Clarified in the merged Brightness section that additive brightness/clipping can
