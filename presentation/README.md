@@ -32,13 +32,18 @@ PowerPoint/PDF files remain unchanged.
   separability, prefix-sum implementation, time/auxiliary-memory complexity,
   measured runtimes and numerical-validation results. Their standalone source
   presentation and repository implementations remain unchanged.
-- Simplified Box Blur code to **two slides (48–49)**: prepare the RGB image with
-  edge padding and an int64 accumulator, then sum shifted slices and divide once
-  by k². A fixed k=3 example matches the repository's slicing implementation.
-  The padding-formula slide 47 contains no additional code block.
+- Explain the complete RGB teaching function across **two slides (48–49)**,
+  with the function's preparation on the first slide and its indented continuation
+  on the second. Show parameters, dimensions, padding, accumulator, offset loops,
+  slicing, addition, floor division, dtype conversion and return.
+- Put three explanatory cards beside each code block and add detailed Turkish
+  speaker notes. Include 450 // 9 = 50 as a concrete output-pixel example.
+  The function matches the repository's slicing implementation for valid RGB
+  uint8 inputs and positive odd k; repository input validation remains a precondition
+  rather than filling the teaching slides. Slide 47 contains no extra code block.
 - Used editable **DejaVu Sans Mono**, explicit indentation, fixed line spacing,
   disabled word wrapping and measured horizontal/vertical fit. The two code slides
-  use short Turkish explanations and the worked 450 // 9 = 50 example.
+  use line-by-line Turkish explanations and the worked 450 // 9 = 50 example.
 - Reflowed Negative's code examples and aligned module paths/demo commands with
   the current repository. The two-module explanation is not a claim of a two-person team.
 - Clarified in the merged Brightness section that additive brightness/clipping can

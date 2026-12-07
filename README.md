@@ -201,7 +201,8 @@ Timing depends on hardware, versions and system load.
 The Turkish **55-slide general presentation** combines the three team decks, adds
 a shared title with Emre Yücel, İrem Begüm Danacı and Nehir Özdemir, and presents
 pixel/RGB basics once before the three operations. Repeated Box Blur color-introduction
-slides are omitted. Box Blur code is explained in two step-by-step slides. Separability, complexity,
+slides are omitted. The complete RGB Box Blur teaching function spans two slides with explanations
+beside the code and detailed Turkish speaker notes. Separability, complexity,
 benchmark and numerical-validation slides are omitted from the general deck.
 Code remains editable, uses fixed monospace spacing and was checked in the PDF.
 

@@ -401,13 +401,13 @@
     },
     {
       "slide": 48,
-      "text": "k = 3\np = k // 2\nH, W = img.shape[:2]\nP = np.pad(img, ((p,p), (p,p), (0,0)),\n           mode=\"edge\")\ntotal = np.zeros(img.shape, dtype=np.int64)",
-      "font_pt": 20
+      "text": "def box_blur(img, k=3):\n    k = int(k)\n    H, W = img.shape[:2]\n    p = k // 2\n    padded = np.pad(\n        img, ((p,p), (p,p), (0,0)),\n        mode=\"edge\"\n    )\n    total = np.zeros(\n        img.shape, dtype=np.int64\n    )",
+      "font_pt": 18
     },
     {
       "slide": 49,
-      "text": "for i in range(k):\n    for j in range(k):\n        total += P[i:i+H, j:j+W]\n\nresult = (total // (k*k)).astype(np.uint8)",
-      "font_pt": 21
+      "text": "    for i in range(k):\n        for j in range(k):\n            shifted = padded[i:i+H, j:j+W]\n            total += shifted\n\n    average = total // (k * k)\n    return average.astype(np.uint8)",
+      "font_pt": 18
     }
   ]
 }
